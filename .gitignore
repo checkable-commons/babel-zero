@@ -1,0 +1,11 @@
+# Local workspace, caches, local agent rules, and Option-B quarantine (NEVER committed or published)
+.work/
+quarantine/
+AGENTS.md
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+targets/rust_harness/target/
+.DS_Store
+Thumbs.db

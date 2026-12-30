@@ -1,0 +1,1094 @@
+{
+  "schema_version": "1.0",
+  "protocol": "internet-timestamps",
+  "vectors": [
+    {
+      "id": "TS-001",
+      "category": "baseline",
+      "clause_id": "RFC3339-5.6-SEP",
+      "input": "2026-12-28T12:00:00Z",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Canonical UTC RFC 3339 baseline",
+      "title_zh": "标准 UTC 时间戳基线",
+      "why_en": "Control vector: every timestamp parser must agree to the exact nanosecond.",
+      "why_zh": "对照组：所有时间解析器必须给出完全一致的时刻。"
+    },
+    {
+      "id": "TS-002",
+      "category": "baseline",
+      "clause_id": "RFC3339-4.2",
+      "input": "2026-12-28T20:00:00+08:00",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Canonical positive numeric offset (+08:00)",
+      "title_zh": "标准正时区偏移（+08:00，北京时间）",
+      "why_en": "Control vector equivalent to 2026-12-28T12:00:00Z.",
+      "why_zh": "与基线同一时刻的北京时间写法，用于验证基础偏移换算。"
+    },
+    {
+      "id": "TS-003",
+      "category": "precision_boundary",
+      "clause_id": "RFC3339-5.6-SECFRAC",
+      "input": "2026-12-31T23:59:59.999999999Z",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Year-end 9-digit fractional second (.999999999)",
+      "title_zh": "跨年最后一纳秒（9 位小数 .999999999）",
+      "why_en": "Valid RFC 3339 timestamp 1 ns before 2027. Tests truncation vs. rounding across a year boundary.",
+      "why_zh": "完全合法的 RFC 3339 时间戳，距离 2027 年还差 1 纳秒；检验各软件是截断还是进位到下一年。"
+    },
+    {
+      "id": "TS-004",
+      "category": "precision_boundary",
+      "clause_id": "RFC3339-5.6-SECFRAC",
+      "input": "2026-12-31T23:59:59.99999995Z",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Year-end 8-digit half-tick boundary (.99999995)",
+      "title_zh": "跨年半刻度边界（8 位小数 .99999995）",
+      "why_en": "Exactly 50 ns before midnight (half of a 100 ns .NET tick). Probes half-up vs truncation rounding.",
+      "why_zh": "精确卡在 .NET 100 纳秒刻度的半格进位点，检验是否触发跨年进位。"
+    },
+    {
+      "id": "TS-005",
+      "category": "precision_boundary",
+      "clause_id": "RFC3339-5.6-SECFRAC",
+      "input": "2026-12-31T23:59:59.99999994Z",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Year-end just below half-tick (.99999994)",
+      "title_zh": "跨年半刻度下方（8 位小数 .99999994）",
+      "why_en": "Control pair for TS-004: 60 ns before midnight, right below .NET tick rounding threshold.",
+      "why_zh": "TS-004 的紧邻对照样本，用于定位精确的进位阈值。"
+    },
+    {
+      "id": "TS-006",
+      "category": "precision_boundary",
+      "clause_id": "RFC3339-5.6-SECFRAC",
+      "input": "2026-12-31T23:59:59.9999995Z",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Year-end half-microsecond boundary (.9999995)",
+      "title_zh": "跨年半微秒边界（7 位小数 .9999995）",
+      "why_en": "Tests microsecond-resolution parsers (Python, Pydantic) for rounding vs truncation.",
+      "why_zh": "测试微秒精度解析器（如 Python、Pydantic）是截断还是向上进位。"
+    },
+    {
+      "id": "TS-007",
+      "category": "precision_boundary",
+      "clause_id": "RFC3339-5.6-SECFRAC",
+      "input": "2026-12-31T23:59:59.9995Z",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Year-end half-millisecond boundary (.9995)",
+      "title_zh": "跨年半毫秒边界（4 位小数 .9995）",
+      "why_en": "Tests millisecond-resolution parsers (Node Date, SQLite) for rounding vs truncation.",
+      "why_zh": "测试毫秒精度解析器（Node Date、SQLite）是否把 2026 年进位到 2027 年。"
+    },
+    {
+      "id": "TS-008",
+      "category": "precision_boundary",
+      "clause_id": "RFC3339-5.6-SECFRAC",
+      "input": "2026-12-31T23:59:59.999999999999Z",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "12-digit picosecond fractional seconds",
+      "title_zh": "12 位小数秒（皮秒级）",
+      "why_en": "RFC 3339 defines time-secfrac = \".\" 1*DIGIT with no digit cap. Probes >9-digit rejection vs rounding.",
+      "why_zh": "RFC 3339 对小数位数不设上限，测试超过 9 位时各软件是报错、截断还是跨年进位。"
+    },
+    {
+      "id": "TS-009",
+      "category": "precision_boundary",
+      "clause_id": "RFC3339-5.6-SECFRAC",
+      "input": "2026-12-28T12:00:00.Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Trailing decimal point with zero digits (.Z)",
+      "title_zh": "小数点后没有任何数字（.Z）",
+      "why_en": "Forbidden by RFC 3339 (1*DIGIT requires at least one digit after dot).",
+      "why_zh": "规范要求小数点后至少跟一位数字，检验哪些解析器会悄悄放行。"
+    },
+    {
+      "id": "TS-010",
+      "category": "precision_boundary",
+      "clause_id": "RFC3339-5.6-SECFRAC",
+      "input": "2026-12-28T12:00:00,5Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "valid",
+        "ecma262": "invalid"
+      },
+      "title_en": "ISO 8601 comma fractional separator (,5Z)",
+      "title_zh": "ISO 8601 逗号小数秒（,5Z）",
+      "why_en": "Legal in ISO 8601, explicitly excluded from RFC 3339.",
+      "why_zh": "ISO 8601 允许用逗号作小数点，但 RFC 3339 明确禁止。"
+    },
+    {
+      "id": "TS-011",
+      "category": "calendar_rollover",
+      "clause_id": "RFC3339-5.7-CALENDAR",
+      "input": "2026-02-29T00:00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Non-leap-year February 29 (2026-02-29)",
+      "title_zh": "平年 2 月 29 日（2026-02-29）",
+      "why_en": "2026 is not a leap year; invalid under every standard, yet lenient engines silently roll it to March 1.",
+      "why_zh": "2026 年不是闰年，任何标准都判非法；但部分引擎会悄悄把它变成 3 月 1 日。"
+    },
+    {
+      "id": "TS-012",
+      "category": "calendar_rollover",
+      "clause_id": "RFC3339-5.7-CALENDAR",
+      "input": "2026-02-30T00:00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Impossible February 30 (2026-02-30)",
+      "title_zh": "不存在的 2 月 30 日（2026-02-30）",
+      "why_en": "Impossible in every Gregorian year; tests silent rollover to March 2.",
+      "why_zh": "公历永远不存在的日期；检验哪些软件不报错而悄悄改写成 3 月 2 日。"
+    },
+    {
+      "id": "TS-013",
+      "category": "calendar_rollover",
+      "clause_id": "RFC3339-5.7-CALENDAR",
+      "input": "2026-02-31T00:00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Impossible February 31 (2026-02-31)",
+      "title_zh": "不存在的 2 月 31 日（2026-02-31）",
+      "why_en": "Impossible date; probes silent rollover to March 3.",
+      "why_zh": "检验是否被悄悄滚动成 3 月 3 日。"
+    },
+    {
+      "id": "TS-014",
+      "category": "calendar_rollover",
+      "clause_id": "RFC3339-5.7-CALENDAR",
+      "input": "2026-04-31T00:00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "April 31 in 30-day month (2026-04-31)",
+      "title_zh": "小月 31 日（2026-04-31）",
+      "why_en": "April has 30 days; probes silent rollover to May 1.",
+      "why_zh": "4 月只有 30 天，检验是否悄悄变成 5 月 1 日。"
+    },
+    {
+      "id": "TS-015",
+      "category": "calendar_rollover",
+      "clause_id": "RFC3339-5.7-CALENDAR",
+      "input": "1900-02-29T00:00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Century non-leap year 1900-02-29",
+      "title_zh": "世纪平年 1900-02-29（整百但不能被 400 整除）",
+      "why_en": "Tests Gregorian 100/400 leap-year rule explicitly defined in RFC 3339 §2 & §5.7.",
+      "why_zh": "经典闰年坑：1900 年不是闰年，检验是否被错误放行或滚到 3 月 1 日。"
+    },
+    {
+      "id": "TS-016",
+      "category": "calendar_rollover",
+      "clause_id": "RFC3339-5.7-CALENDAR",
+      "input": "2000-02-29T00:00:00Z",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Century leap year 2000-02-29 (valid control)",
+      "title_zh": "世纪闰年 2000-02-29（合法对照）",
+      "why_en": "Control pair for TS-015: 2000 IS divisible by 400 so Feb 29 is valid.",
+      "why_zh": "TS-015 的合法对照组：2000 年能被 400 整除，2 月 29 日合法。"
+    },
+    {
+      "id": "TS-017",
+      "category": "calendar_rollover",
+      "clause_id": "RFC3339-5.7-CALENDAR",
+      "input": "2026-00-10T00:00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Zero month (2026-00-10)",
+      "title_zh": "0 月（2026-00-10）",
+      "why_en": "Month 00 is forbidden in every spec.",
+      "why_zh": "非法月份 00，检验是否存在静默回滚。"
+    },
+    {
+      "id": "TS-018",
+      "category": "calendar_rollover",
+      "clause_id": "RFC3339-5.7-CALENDAR",
+      "input": "2026-13-01T00:00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Month 13 (2026-13-01)",
+      "title_zh": "13 月（2026-13-01）",
+      "why_en": "Month 13 is invalid across all specs.",
+      "why_zh": "非法月份 13。"
+    },
+    {
+      "id": "TS-022",
+      "category": "leap_second",
+      "clause_id": "RFC3339-5.7-LEAPSEC",
+      "input": "1990-12-31T23:59:60Z",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "invalid"
+      },
+      "title_en": "RFC 3339 §5.8 verbatim leap second (1990-12-31T23:59:60Z)",
+      "title_zh": "RFC 3339 官方示例闰秒（1990-12-31T23:59:60Z）",
+      "why_en": "Verbatim example from RFC 3339 §5.8. Exposes reject vs clamp-to-59 vs roll-to-1991-01-01 vs leap-second representation.",
+      "why_zh": "RFC 3339 原文直接给出的合法例子！检验各软件是拒绝、压回 59 秒、还是滚进 1991 年。"
+    },
+    {
+      "id": "TS-023",
+      "category": "leap_second",
+      "clause_id": "RFC3339-5.7-LEAPSEC",
+      "input": "2016-12-31T23:59:60Z",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Real IERS leap second 2016-12-31T23:59:60Z",
+      "title_zh": "最近一次真实闰秒（2016-12-31T23:59:60Z）",
+      "why_en": "Actual historical leap second announced by IERS.",
+      "why_zh": "历史上真实发生过的 2016 年底闰秒。"
+    },
+    {
+      "id": "TS-024",
+      "category": "leap_second",
+      "clause_id": "RFC3339-5.7-LEAPSEC",
+      "input": "1990-12-31T15:59:60-08:00",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "invalid"
+      },
+      "title_en": "RFC 3339 §5.8 verbatim shifted-offset leap second",
+      "title_zh": "RFC 3339 官方示例：非 UTC 时区平移闰秒（15:59:60-08:00）",
+      "why_en": "Verbatim example from RFC 3339 §5.8: same UTC instant as 1990-12-31T23:59:60Z in Pacific time.",
+      "why_zh": "RFC 3339 原文示例，测试带时区偏移的闰秒是否被正确处理。"
+    },
+    {
+      "id": "TS-025",
+      "category": "leap_second",
+      "clause_id": "RFC3339-5.7-LEAPSEC",
+      "input": "2016-12-31T23:59:60.500Z",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Fractional leap second (.500Z)",
+      "title_zh": "带小数的闰秒（23:59:60.500Z）",
+      "why_en": "Tests whether parsers clamping :60 to :59 preserve .500 (moving backward 1s) or clamp to .999999999.",
+      "why_zh": "测试把 60 秒压回 59 秒的引擎如何处理小数部分——是否造成时间倒流整整 1 秒。"
+    },
+    {
+      "id": "TS-026",
+      "category": "leap_second",
+      "clause_id": "RFC3339-5.7-LEAPSEC",
+      "input": "2026-06-15T12:30:60Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Non-boundary fake leap second (12:30:60Z)",
+      "title_zh": "非月底/非午夜的假闰秒（12:30:60Z）",
+      "why_en": "RFC 3339 §5.7 restricts :60 to month-end UTC leap seconds; tests parsers that blindly accept :60 anywhere.",
+      "why_zh": "闰秒绝不可能发生在 6 月 15 日中午 12:30；检验哪些软件无脑放行所有 60 秒。"
+    },
+    {
+      "id": "TS-027",
+      "category": "offsets",
+      "clause_id": "RFC3339-4.2",
+      "input": "2026-12-28T12:00:00+14:00",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Real-world max IANA offset (+14:00, Pacific/Kiritimati)",
+      "title_zh": "现实世界最大时区偏移（+14:00，基里巴斯）",
+      "why_en": "Control bound: highest offset used by a real IANA zone.",
+      "why_zh": "现实中真实存在的最大时区偏移对照组。"
+    },
+    {
+      "id": "TS-028",
+      "category": "offsets",
+      "clause_id": "RFC3339-4.2",
+      "input": "2026-12-28T12:00:00+14:01",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Offset +14:01 (valid RFC 3339, exceeds .NET ±14:00 cap)",
+      "title_zh": "偏移 +14:01（RFC 3339 合法，但撞破 .NET ±14:00 上限）",
+      "why_en": "RFC 3339 §5.6 explicitly permits offsets up to ±23:59; .NET hard-caps offsets at ±14:00.",
+      "why_zh": "RFC 3339 明确允许 ±23:59，但 .NET 硬性限制在 ±14:00 以内。"
+    },
+    {
+      "id": "TS-029",
+      "category": "offsets",
+      "clause_id": "RFC3339-4.2",
+      "input": "2026-12-28T12:00:00+23:59",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Maximum RFC 3339 numeric offset (+23:59)",
+      "title_zh": "RFC 3339 允许的最大偏移（+23:59）",
+      "why_en": "Exact grammar upper bound of time-numoffset in RFC 3339 §5.6.",
+      "why_zh": "RFC 3339 语法定义的正偏移上限。"
+    },
+    {
+      "id": "TS-030",
+      "category": "offsets",
+      "clause_id": "RFC3339-4.2",
+      "input": "2026-12-28T12:00:00-23:59",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Minimum RFC 3339 numeric offset (-23:59)",
+      "title_zh": "RFC 3339 允许的最小偏移（-23:59）",
+      "why_en": "Exact grammar lower bound of time-numoffset in RFC 3339 §5.6.",
+      "why_zh": "RFC 3339 语法定义的负偏移下限。"
+    },
+    {
+      "id": "TS-031",
+      "category": "offsets",
+      "clause_id": "RFC3339-4.2",
+      "input": "2026-12-28T12:00:00+24:00",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Out-of-range offset (+24:00)",
+      "title_zh": "越界偏移（+24:00）",
+      "why_en": "time-hour is 00-23 in RFC 3339 §5.6; +24:00 must be rejected.",
+      "why_zh": "超出 ±23:59 的非法偏移量。"
+    },
+    {
+      "id": "TS-032",
+      "category": "offsets",
+      "clause_id": "RFC3339-4.2",
+      "input": "2026-12-28T12:00:00+08:60",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Invalid offset minutes (+08:60)",
+      "title_zh": "非法偏移分钟（+08:60）",
+      "why_en": "Offset minute 60 is forbidden; tests whether parsers silently treat +08:60 as +09:00.",
+      "why_zh": "检验哪些软件会把非法的 +08:60 悄悄当成 +09:00。"
+    },
+    {
+      "id": "TS-033",
+      "category": "offsets",
+      "clause_id": "RFC3339-4.2",
+      "input": "2026-12-28T12:00:00+08:00:30",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Sub-minute offset (+08:00:30)",
+      "title_zh": "带秒的时区偏移（+08:00:30）",
+      "why_en": "RFC 3339 §4.2 NOTE explicitly restricts numeric offsets to integral minutes.",
+      "why_zh": "RFC 3339 明确限定偏移只能精确到分钟，不能带秒。"
+    },
+    {
+      "id": "TS-034",
+      "category": "offsets",
+      "clause_id": "RFC3339-4.2",
+      "input": "2026-12-28T12:00:00+0800",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "valid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Colon-less offset (+0800)",
+      "title_zh": "省略冒号的偏移（+0800）",
+      "why_en": "Valid in ISO 8601, forbidden by RFC 3339 §5.6.",
+      "why_zh": "ISO 8601 允许，RFC 3339 禁止。"
+    },
+    {
+      "id": "TS-035",
+      "category": "offsets",
+      "clause_id": "RFC3339-4.2",
+      "input": "2026-12-28T12:00:00+08",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "valid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Hour-only offset (+08)",
+      "title_zh": "只有小时的偏移（+08）",
+      "why_en": "Valid in ISO 8601, forbidden by RFC 3339 §5.6.",
+      "why_zh": "ISO 8601 允许，RFC 3339 禁止。"
+    },
+    {
+      "id": "TS-036",
+      "category": "unknown_offset",
+      "clause_id": "RFC3339-4.3-RFC9557-2.2",
+      "input": "2026-12-28T12:00:00-00:00",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "invalid",
+        "ecma262": "valid"
+      },
+      "title_en": "Negative zero offset (-00:00, unknown local offset)",
+      "title_zh": "负零偏移（-00:00，表示“未知本地时区”）",
+      "why_en": "Valid in RFC 3339 §4.3 & RFC 9557 §2.3, forbidden by ISO 8601:2000+. Tests reject vs semantic loss.",
+      "why_zh": "RFC 3339 合法且有特殊语义，但 ISO 8601 禁止；常导致不同语言互操作直接失败。"
+    },
+    {
+      "id": "TS-037",
+      "category": "unknown_offset",
+      "clause_id": "RFC3339-4.4",
+      "input": "2026-12-28T12:00:00",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "valid",
+        "ecma262": "local_time"
+      },
+      "title_en": "Unqualified floating local time (no offset)",
+      "title_zh": "不带任何时区的裸时间（2026-12-28T12:00:00）",
+      "why_en": "Forbidden as an RFC 3339 timestamp (§4.4). Watch SQLite assume UTC, Node/V8 & .NET assume host local TZ (+08:00 here -> 8-hour instant split!), Python stay floating, and Rust RFC 3339 reject.",
+      "why_zh": "无时区时间：SQLite 默认当成 UTC，Node/.NET 按运行机器本地时区（上海 +8 小时！）算，导致同一时刻凭空差出 8 小时！"
+    },
+    {
+      "id": "TS-038",
+      "category": "separators",
+      "clause_id": "RFC3339-5.6-SEP",
+      "input": "2026-12-28t12:00:00z",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Lowercase 't' and 'z' (explicitly valid in RFC 3339 §5.6)",
+      "title_zh": "小写 t 和 z（RFC 3339 明确允许）",
+      "why_en": "RFC 3339 §5.6 NOTE explicitly allows lowercase 't' and 'z'; ECMA-262 & .NET STJ reject them.",
+      "why_zh": "RFC 3339 原文明说允许小写 t/z，但 JS 和 .NET 等主流引擎直接报错拒绝。"
+    },
+    {
+      "id": "TS-039",
+      "category": "separators",
+      "clause_id": "RFC3339-5.6-SEP",
+      "input": "2026-12-28 12:00:00Z",
+      "expected": {
+        "rfc3339": "valid_note",
+        "rfc9557": "valid_note",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Space separator (RFC 3339 §5.6 NOTE)",
+      "title_zh": "空格分隔符（2026-12-28 12:00:00Z）",
+      "why_en": "Mentioned as readable alternative in RFC 3339 §5.6 NOTE; split across ecosystems.",
+      "why_zh": "RFC 3339 附注允许应用使用空格替代 T，各语言支持高度分裂。"
+    },
+    {
+      "id": "TS-040",
+      "category": "separators",
+      "clause_id": "RFC3339-5.6-SEP",
+      "input": "2026-12-28_12:00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Underscore separator (_)",
+      "title_zh": "下划线分隔符（2026-12-28_12:00:00Z）",
+      "why_en": "Forbidden by RFC 3339, RFC 9557, ISO 8601, and ECMA-262; tests overly permissive separator acceptance.",
+      "why_zh": "所有国际标准均禁止下划线作分隔符。"
+    },
+    {
+      "id": "TS-041",
+      "category": "separators",
+      "clause_id": "RFC3339-5.6-SEP",
+      "input": "2026-12-28X12:00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Arbitrary letter 'X' separator",
+      "title_zh": "任意字母 X 分隔符（2026-12-28X12:00:00Z）",
+      "why_en": "Invalid under every spec, yet Python datetime.fromisoformat accepts ANY single Unicode character separator.",
+      "why_zh": "所有标准都判非法，但 Python 的 fromisoformat 允许任意单个字符充当分隔符。"
+    },
+    {
+      "id": "TS-042",
+      "category": "separators",
+      "clause_id": "RFC3339-5.6-SEP",
+      "input": "2026-12-28🚀12:00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Emoji rocket (🚀) date-time separator",
+      "title_zh": "火箭表情符号 🚀 当分隔符（2026-12-28🚀12:00:00Z）",
+      "why_en": "Non-ASCII 4-byte UTF-8 emoji as separator: extreme probe of single-codepoint separator leniency.",
+      "why_zh": "把 T 换成火箭表情符号，检验哪些解析器竟然当成合法时间通过。"
+    },
+    {
+      "id": "TS-043",
+      "category": "separators",
+      "clause_id": "RFC3339-5.6-SEP",
+      "input": "2026-12-28\t12:00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Tab character (\\t) separator",
+      "title_zh": "制表符 Tab 分隔符",
+      "why_en": "RFC 3339 §5.6 NOTE mentions space (0x20), NOT tab (0x09).",
+      "why_zh": "规范只提过空格，不包括 Tab 制表符。"
+    },
+    {
+      "id": "TS-044",
+      "category": "year_bounds",
+      "clause_id": "RFC3339-3",
+      "input": "0000-01-01T00:00:00Z",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Year 0000 (1 BCE proleptic Gregorian)",
+      "title_zh": "公元 0000 年（RFC 3339 与 ISO 8601 均合法）",
+      "why_en": "Valid 4DIGIT year in RFC 3339 and ISO 8601 (1 BCE), but below Python MINYEAR=1 and .NET MinValue=0001.",
+      "why_zh": "RFC 3339 和 ISO 8601 都允许 0000 年，但 Python 和 .NET 的年份下限是 0001 年。"
+    },
+    {
+      "id": "TS-045",
+      "category": "year_bounds",
+      "clause_id": "RFC3339-3",
+      "input": "9999-12-31T23:59:59.999999999Z",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Max year 9999 with 9-digit fractional seconds",
+      "title_zh": "9999 年最后一纳秒（9 位小数）",
+      "why_en": "Valid RFC 3339 timestamp; rounding up past 9999-12-31T23:59:59.9999999Z triggers out-of-range overflow in .NET!",
+      "why_zh": "合法的 RFC 3339 时间戳；检验 .NET 的进位逻辑会不会把它直接顶爆成 10000 年报错！"
+    },
+    {
+      "id": "TS-046",
+      "category": "year_bounds",
+      "clause_id": "RFC3339-3",
+      "input": "9999-12-31T23:59:59-01:00",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Year 9999 local whose UTC instant is Year 10000",
+      "title_zh": "本地时间 9999 年、换算成 UTC 是 10000 年",
+      "why_en": "Valid 4-digit local year in RFC 3339, but converting to UTC pushes into 10000-01-01T00:59:59Z.",
+      "why_zh": "合法四位本地年份，但转 UTC 时越过 9999 年上限，测试各引擎是否崩溃或报错。"
+    },
+    {
+      "id": "TS-047",
+      "category": "year_bounds",
+      "clause_id": "RFC3339-3",
+      "input": "0001-01-01T00:00:00+08:00",
+      "expected": {
+        "rfc3339": "valid",
+        "rfc9557": "valid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Year 0001 local whose UTC instant is Year 0000",
+      "title_zh": "本地时间 0001 年、换算成 UTC 是 0000 年",
+      "why_en": "Valid 4-digit local year in RFC 3339; UTC instant falls into 0000-12-31T16:00:00Z.",
+      "why_zh": "本地是 0001 年元旦，减去 +08:00 变成公元 0000 年，测试边界截断/报错分歧。"
+    },
+    {
+      "id": "TS-048",
+      "category": "year_bounds",
+      "clause_id": "RFC3339-3",
+      "input": "+010000-01-01T00:00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Expanded 6-digit year (+010000)",
+      "title_zh": "六位扩展年份（+010000）",
+      "why_en": "Valid in ECMA-262 & ISO 8601 extended, forbidden in RFC 3339 (4DIGIT).",
+      "why_zh": "JS/ISO 允许的六位年份，RFC 3339 禁止。"
+    },
+    {
+      "id": "TS-049",
+      "category": "year_bounds",
+      "clause_id": "RFC3339-3",
+      "input": "-000001-01-01T00:00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Negative expanded year (-000001)",
+      "title_zh": "负年份（-000001，公元前 2 年）",
+      "why_en": "Valid in ECMA-262 & ISO 8601, forbidden in RFC 3339.",
+      "why_zh": "JS/ISO 允许的负年份，RFC 3339 禁止。"
+    },
+    {
+      "id": "TS-050",
+      "category": "year_bounds",
+      "clause_id": "RFC3339-3",
+      "input": "26-12-28T12:00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Two-digit year (26-12-28)",
+      "title_zh": "两位简写年份（26-12-28）",
+      "why_en": "RFC 3339 §3 explicitly forbids 2-digit years; tests whether any parser guesses 1926 vs 2026 vs 0026!",
+      "why_zh": "RFC 3339 第 3 章明令禁止两位年份，检验是否有软件擅自猜成 2026、1926 或公元 26 年。"
+    },
+    {
+      "id": "TS-051",
+      "category": "rfc9557_ixdtf",
+      "clause_id": "RFC9557-3.4-CONFLICT",
+      "input": "2022-07-08T00:14:07Z[Europe/London]",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "valid",
+        "iso8601": "invalid",
+        "ecma262": "temporal_valid"
+      },
+      "title_en": "RFC 9557 §3.4 Figure 2: Z + elective [Europe/London]",
+      "title_zh": "RFC 9557 官方示例：Z + 可选伦敦时区（无冲突）",
+      "why_en": "Per RFC 9557 §2.2 & §3.4, Z asserts unknown local offset, so combining Z with [Europe/London] is NOT inconsistent.",
+      "why_zh": "2024 年新标准 RFC 9557 明确规定 Z 不代表本地时区，因此配 [Europe/London] 完全合法无冲突。"
+    },
+    {
+      "id": "TS-052",
+      "category": "rfc9557_ixdtf",
+      "clause_id": "RFC9557-3.4-CONFLICT",
+      "input": "2022-07-08T00:14:07Z[!Europe/London]",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "valid",
+        "iso8601": "invalid",
+        "ecma262": "temporal_valid"
+      },
+      "title_en": "RFC 9557 §3.4 Figure 2: Z + critical [!Europe/London]",
+      "title_zh": "RFC 9557 官方示例：Z + 强制伦敦时区 [!Europe/London]",
+      "why_en": "Consistent critical IANA time zone annotation with Z.",
+      "why_zh": "带感叹号强制标记的合法时区注解。"
+    },
+    {
+      "id": "TS-053",
+      "category": "rfc9557_ixdtf",
+      "clause_id": "RFC9557-3.4-CONFLICT",
+      "input": "2022-07-08T00:14:07-00:00[Europe/London]",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "valid",
+        "iso8601": "invalid",
+        "ecma262": "temporal_valid"
+      },
+      "title_en": "RFC 9557 §3.4: -00:00 + [Europe/London] (must equal Z)",
+      "title_zh": "RFC 9557：-00:00 + [Europe/London]（规范规定与 Z 等价）",
+      "why_en": "RFC 9557 §3.4 states -00:00 has the same unknown-offset semantics as Z and creates NO inconsistency with [Europe/London] — watch parsers confuse -00:00 with +00:00 and reject!",
+      "why_zh": "RFC 9557 规定 -00:00 与 Z 等价、不构成冲突；检验哪些新标准解析器把 -00:00 误当 +00:00 而误拒！"
+    },
+    {
+      "id": "TS-054",
+      "category": "rfc9557_ixdtf",
+      "clause_id": "RFC9557-3.4-CONFLICT",
+      "input": "2022-07-08T00:14:07+00:00[Europe/London]",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "inconsistent_elective",
+        "iso8601": "invalid",
+        "ecma262": "temporal_err"
+      },
+      "title_en": "RFC 9557 §3.4 Figure 1: Conflicting +00:00 vs July [Europe/London] (elective)",
+      "title_zh": "RFC 9557 官方冲突示例：+00:00 与伦敦夏令时（+01:00）矛盾（可选）",
+      "why_en": "London was on BST (+01:00) in July 2022. Elective mismatch: parsers MAY ignore/resolve or reject. Watch instant vs zoned parsers diverge!",
+      "why_zh": "2022 年 7 月伦敦是夏令时 +01:00，与 +00:00 矛盾；检验 Temporal 和 Jiff 是拒绝还是按不同策略采信！"
+    },
+    {
+      "id": "TS-056",
+      "category": "rfc9557_ixdtf",
+      "clause_id": "RFC9557-3.4-CONFLICT",
+      "input": "2022-07-08T00:14:07+08:45[+08:45]",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "valid",
+        "iso8601": "invalid",
+        "ecma262": "temporal_valid"
+      },
+      "title_en": "RFC 9557 §1.2: Consistent Offset Time Zone [+08:45]",
+      "title_zh": "RFC 9557 偏移时区（一致：[+08:45]）",
+      "why_en": "Valid offset time zone example directly from RFC 9557 §1.2.",
+      "why_zh": "RFC 9557 第 1.2 节官方示例：数字偏移量作为方括号时区。"
+    },
+    {
+      "id": "TS-058",
+      "category": "rfc9557_ixdtf",
+      "clause_id": "RFC9557-3.3-CRITICAL",
+      "input": "2022-07-08T00:14:07Z[knort=blargel]",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "valid",
+        "iso8601": "invalid",
+        "ecma262": "temporal_valid"
+      },
+      "title_en": "RFC 9557 §3.3 verbatim unknown elective tag [knort=blargel]",
+      "title_zh": "RFC 9557 官方示例：未知可选扩展标签 [knort=blargel]",
+      "why_en": "Verbatim RFC 9557 §3.3 example: elective unknown tag MUST be ignorable.",
+      "why_zh": "RFC 9557 原文示例：未知但不带感叹号的标签应当允许忽略。"
+    },
+    {
+      "id": "TS-059",
+      "category": "rfc9557_ixdtf",
+      "clause_id": "RFC9557-3.3-CRITICAL",
+      "input": "2022-07-08T00:14:07Z[!knort=blargel]",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid_critical",
+        "iso8601": "invalid",
+        "ecma262": "temporal_err"
+      },
+      "title_en": "RFC 9557 §3.3 verbatim unknown critical tag [!knort=blargel]",
+      "title_zh": "RFC 9557 官方示例：未知强制扩展标签 [!knort=blargel]",
+      "why_en": "Verbatim RFC 9557 §3.3 example: unrecognized critical tag MUST be rejected.",
+      "why_zh": "RFC 9557 原文示例：看不懂又带感叹号的强制扩展必须拒绝。"
+    },
+    {
+      "id": "TS-060",
+      "category": "rfc9557_ixdtf",
+      "clause_id": "RFC9557-3.3-CRITICAL",
+      "input": "2022-07-08T00:14:07Z[u-ca=chinese][u-ca=japanese]",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "valid_first_wins",
+        "iso8601": "invalid",
+        "ecma262": "temporal_valid"
+      },
+      "title_en": "RFC 9557 §3.3 duplicate elective calendar tags",
+      "title_zh": "RFC 9557 官方示例：重复可选日历标签 [u-ca=chinese][u-ca=japanese]",
+      "why_en": "RFC 9557 §3.3: if not rejected, MUST choose the first value (chinese).",
+      "why_zh": "RFC 9557 规定重复的可选日历标签必须以第一个为准（或显式处理）。"
+    },
+    {
+      "id": "TS-061",
+      "category": "rfc9557_ixdtf",
+      "clause_id": "RFC9557-3.3-CRITICAL",
+      "input": "2022-07-08T00:14:07Z[u-ca=chinese][!u-ca=japanese]",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid_critical",
+        "iso8601": "invalid",
+        "ecma262": "temporal_err"
+      },
+      "title_en": "RFC 9557 §3.3 duplicate calendar tags with critical second",
+      "title_zh": "RFC 9557 官方示例：重复日历标签且第二个带强制标记（必须报错）",
+      "why_en": "Verbatim RFC 9557 §3.3 error example: MUST be treated as erroneous.",
+      "why_zh": "RFC 9557 明确列为必须报错的冲突示例。"
+    },
+    {
+      "id": "TS-063",
+      "category": "rfc9557_ixdtf",
+      "clause_id": "RFC9557-4.1-ABNF",
+      "input": "2022-07-08T00:14:07Z[U-CA=iso8601]",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "RFC 9557 §4.1 uppercase suffix key [U-CA=iso8601]",
+      "title_zh": "RFC 9557 非法大写键名 [U-CA=iso8601]",
+      "why_en": "RFC 9557 §3.1 & §4.1 mandate lowercase suffix keys only.",
+      "why_zh": "规范规定扩展键名只能小写。"
+    },
+    {
+      "id": "TS-065",
+      "category": "rfc9557_ixdtf",
+      "clause_id": "RFC9557-4.1-ABNF",
+      "input": "2022-07-08T00:14:07Z[Europe/London][Asia/Tokyo]",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "RFC 9557 §4.1 two timezone brackets",
+      "title_zh": "重复两个时区括号 [Europe/London][Asia/Tokyo]",
+      "why_en": "RFC 9557 §4.1 allows at most one [time-zone] annotation.",
+      "why_zh": "规范只允许最多一个时区括号。"
+    },
+    {
+      "id": "TS-066",
+      "category": "iso8601_dialect",
+      "clause_id": "ISO8601-EXTENDED",
+      "input": "20261228T120000Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "valid",
+        "ecma262": "invalid"
+      },
+      "title_en": "ISO 8601 basic format without hyphens/colons",
+      "title_zh": "ISO 8601 紧凑格式（不带横杠和冒号）",
+      "why_en": "Valid ISO 8601 basic format; forbidden in RFC 3339 and ECMA-262 Date.",
+      "why_zh": "ISO 8601 合法紧凑格式，但 RFC 3339 和 JS Date 均不支持。"
+    },
+    {
+      "id": "TS-067",
+      "category": "iso8601_dialect",
+      "clause_id": "ISO8601-EXTENDED",
+      "input": "2026-12-28T12:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "valid",
+        "ecma262": "valid"
+      },
+      "title_en": "Omitted seconds (HH:MMZ)",
+      "title_zh": "省略秒数（2026-12-28T12:00Z）",
+      "why_en": "Valid in ISO 8601 and ECMA-262, forbidden in RFC 3339 (seconds mandatory).",
+      "why_zh": "ISO 8601 和 JS 允许省略秒，但 RFC 3339 强制要求秒数。"
+    },
+    {
+      "id": "TS-068",
+      "category": "iso8601_dialect",
+      "clause_id": "ISO8601-EXTENDED",
+      "input": "2026-W53-1T00:00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "valid",
+        "ecma262": "invalid"
+      },
+      "title_en": "ISO 8601 week date (2026-W53-1)",
+      "title_zh": "ISO 8601 周历日期（2026 年第 53 周周一）",
+      "why_en": "2026 is a 53-week ISO year; valid ISO 8601, forbidden in RFC 3339.",
+      "why_zh": "2026 年是 53 周 ISO 闰周年；Python 等支持周历而多数解析器拒绝。"
+    },
+    {
+      "id": "TS-069",
+      "category": "syntax_hygiene",
+      "clause_id": "SYNTAX-HYGIENE",
+      "input": " 2026-12-28T12:00:00Z ",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Leading and trailing ASCII whitespace",
+      "title_zh": "前后带空格的时间字符串",
+      "why_en": "Not permitted by RFC 3339 ABNF; exposes silent trimming vs strict rejection.",
+      "why_zh": "规范不允许前后带空格，检验各软件是静默吞空格还是严格报错。"
+    },
+    {
+      "id": "TS-070",
+      "category": "syntax_hygiene",
+      "clause_id": "SYNTAX-HYGIENE",
+      "input": "2026-12-28T12:00:00Z\n",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Trailing newline (\\n)",
+      "title_zh": "末尾带换行符（\\n）",
+      "why_en": "Common file/header ingestion bug; exposes parsers that silently trim trailing newlines.",
+      "why_zh": "工程中最常见的读文件漏去换行符问题，检验哪些软件会悄悄通过。"
+    },
+    {
+      "id": "TS-071",
+      "category": "syntax_hygiene",
+      "clause_id": "SYNTAX-HYGIENE",
+      "input": "٢٠٢٦-١٢-٢٨T12:00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Arabic-Indic Unicode digits (٢٠٢٦-١٢-٢٨)",
+      "title_zh": "阿拉伯-印度文数字（非 ASCII 数字）",
+      "why_en": "ABNF DIGIT is strictly ASCII 0x30-0x39; probes int() / char.IsDigit() Unicode bleed.",
+      "why_zh": "规范只允许 ASCII 数字 0-9，检验哪些语言把 Unicode 数字误当合法数字。"
+    },
+    {
+      "id": "TS-072",
+      "category": "syntax_hygiene",
+      "clause_id": "SYNTAX-HYGIENE",
+      "input": "２０２６-１２-２８T12:00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Fullwidth Unicode digits (２０２６-１２-２８)",
+      "title_zh": "中文输入法全角数字（２０２６-１２-２８）",
+      "why_en": "Common CJK copy-paste artifact; probes non-ASCII digit handling.",
+      "why_zh": "中文办公/表单常见全角数字，检验是否被静默放行。"
+    },
+    {
+      "id": "TS-073",
+      "category": "syntax_hygiene",
+      "clause_id": "SYNTAX-HYGIENE",
+      "input": "2026-12-28T12:00:00Z extra",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Trailing garbage token after valid timestamp",
+      "title_zh": "合法时间后面跟着多余垃圾字符（extra）",
+      "why_en": "Probes prefix-only parsers that ignore trailing unparsed data.",
+      "why_zh": "检验是否存在只看开头、忽略尾巴垃圾字符的解析器。"
+    },
+    {
+      "id": "TS-074",
+      "category": "syntax_hygiene",
+      "clause_id": "SYNTAX-HYGIENE",
+      "input": "2026-12-28T12:00:00ZZ",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Duplicate Z suffix (ZZ)",
+      "title_zh": "重复两个 Z 后缀（ZZ）",
+      "why_en": "Invalid duplicate offset designator.",
+      "why_zh": "非法重复时区后缀。"
+    },
+    {
+      "id": "TS-075",
+      "category": "syntax_hygiene",
+      "clause_id": "SYNTAX-HYGIENE",
+      "input": "2026-12-28T12:00:00+00:00Z",
+      "expected": {
+        "rfc3339": "invalid",
+        "rfc9557": "invalid",
+        "iso8601": "invalid",
+        "ecma262": "invalid"
+      },
+      "title_en": "Both numeric offset and Z (+00:00Z)",
+      "title_zh": "同时写偏移量和 Z（+00:00Z）",
+      "why_en": "Mutually exclusive in RFC 3339 (\"Z\" / time-numoffset).",
+      "why_zh": "规范明确规定数字偏移和 Z 二选一，不能同时出现。"
+    }
+  ]
+}

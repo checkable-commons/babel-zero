@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-30T14:22:53Z",
+  "policy": "Option-B Strict Conservative Gate",
+  "files": {
+    "spec/clauses.json": "9cfdf1d311e62734da1aaa5e21bd53f1cb4d73628490c241d2af99bdc98a05d7",
+    "corpus/vectors.json": "100ccb8efe835bf367c32c08dcec1d00b387e52b88fd231c2ccbe8d2369fe571",
+    "data/cases.json": "f356e5aef87177d08b4a20060509b54560dd0b5c235cabc223b8e670935b5065",
+    "data/results.json": "273b93a553ffd692b5f7f17b117c4953ed6eef616a79edfc17c4988f94fcf8c3",
+    "data/vectors.jsonl": "d64c55db1f0b2132efb6ca8ac284773a405039c3c36806d78912e4f68cfaf770",
+    "data/exploration.json": "1b3cf1b37b7d6901605ab5b3e3534b9d9b45bb8a213919b54463efc7356401bd",
+    "app.js": "64c6756e60d46120fd0686ec7515735db754caf65ee65cab8c217817edc587af",
+    "index.html": "c4ad64c95d0b5d160c12ea8813a0ef4117a5fc6ff7371ee6744962fd1b5eca5f"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "slice": "001-internet-timestamps",
+  "cases": [
+    {
+      "case_id": "BZ-TS-001",
+      "vector_id": "TS-004",
+      "related_ids": ["TS-003", "TS-004", "TS-005", "TS-008", "TS-045"],
+      "severity": "S1_BOUNDARY_CROSSING",
+      "minimal_input": "2026-12-31T23:59:59.99999995Z",
+      "clause_ref": "RFC 3339 §5.6 (time-secfrac = \".\" 1*DIGIT)",
+      "title_zh": "跨年进位撕裂：微软 .NET 内部两个官方解析器把同一笔交易判成 2026 年和 2027 年",
+      "title_en": "Year-Crossing Rounding Split: Two Official Microsoft .NET 11 Parsers Place the Same Valid Timestamp in 2026 vs. 2027",
+      "plain_zh": "这是一条 100% 合法的国际标准时间戳，距离 2027 年元旦还差 50 纳秒。13 个接受它的主流引擎给出了 5 个互不相同的时刻；最戏剧性的是，微软 .NET 11 内部两个官方解析器对同一种类型给出相反年份：ASP.NET Core 的 JSON 解析器（System.Text.Json）截断保留在 2026-12-31，而标准 DateTimeOffset.Parse 与 XmlConvert 向上进位，直接把它变成了 2027-01-01 00:00:00。当输入是 9999 年底（TS-045）时，这套进位逻辑甚至会让后两者抛异常失败。",
+      "plain_en": "This 29-byte string is 100% valid under RFC 3339, RFC 9557, ISO 8601, and ECMA-262 — exactly 50 nanoseconds before 2027. Across 13 accepting engines, it produces 5 distinct UTC instants spanning 1 full millisecond. Even inside Microsoft .NET 11.0.1 itself, System.Text.Json truncates it to 2026-12-31T23:59:59.9999999Z (year 2026), whereas DateTimeOffset.Parse and XmlConvert round it up across the year boundary to 2027-01-01T00:00:00.0000000Z (year 2027). On 9999-12-31T23:59:59.999999999Z (TS-045), that same rounding overflows DateTimeOffset.MaxValue and throws.",
+      "splits": [
+        {"group_zh": ".NET DateTimeOffset.Parse & XmlConvert", "group_en": ".NET DateTimeOffset.Parse & XmlConvert", "verdict": "2027-01-01T00:00:00.0000000Z", "tag": "YEAR 2027 (+50 ns)"},
+        {"group_zh": ".NET System.Text.Json", "group_en": ".NET System.Text.Json", "verdict": "2026-12-31T23:59:59.9999999Z", "tag": "YEAR 2026 (-50 ns)"},
+        {"group_zh": "Node Temporal / Rust chrono, time, jiff / pandas", "group_en": "Node Temporal / Rust chrono, time, jiff / pandas", "verdict": "2026-12-31T23:59:59.999999950Z", "tag": "EXACT"},
+        {"group_zh": "Python 3.12 / Pydantic v2 / dateutil", "group_en": "Python 3.12 / Pydantic v2 / dateutil", "verdict": "2026-12-31T23:59:59.999999Z", "tag": "YEAR 2026 (-950 ns)"},
+        {"group_zh": "Node.js Date / SQLite 3.49.1", "group_en": "Node.js Date / SQLite 3.49.1", "verdict": "2026-12-31T23:59:59.999Z", "tag": "YEAR 2026 (-999.95 µs)"}
+      ],
+      "repro_cmd": "python -B babel.py inspect TS-004"
+    },
+    {
+      "case_id": "BZ-TS-002",
+      "vector_id": "TS-012",
+      "related_ids": ["TS-011", "TS-012", "TS-013", "TS-014", "TS-015"],
+      "severity": "S1_BOUNDARY_CROSSING",
+      "minimal_input": "2026-02-30T00:00:00Z",
+      "clause_ref": "RFC 3339 §5.7 (Gregorian calendar day bounds)",
+      "title_zh": "幽灵日期静默变身：Node.js Date 与 SQLite 把“2 月 30 日”悄悄改成 3 月 2 日",
+      "title_en": "Ghost Calendar Rollover: Node.js V8 Date & SQLite Silently Rewrite Impossible 'Feb 30' to March 2",
+      "plain_zh": "人类公历里永远没有 2 月 30 日，也没有 1900 年 2 月 29 日或 4 月 31 日。13 个现代解析器都会果断报错拦截；但全网前端/Node 服务最常用的 new Date() 与装在几十亿设备里的 SQLite，却完全不报错，悄悄把 2026-02-30 改写成 2026-03-02 放行。账单校验层如果用 Python/Rust，落库层或前端如果用 SQLite/JS Date，就会出现“上游判非法、下游变新账期”的幽灵账单。",
+      "plain_en": "February 30 does not exist in any Gregorian year (nor do 2026-02-29, 2026-04-31, or 1900-02-29). Thirteen parsers reject it cleanly, while both Node.js v24 V8 Date.parse and SQLite 3.49.1 silently accept all five impossible dates and roll them forward by 1–3 calendar days (2026-02-30 → 2026-03-02).",
+      "splits": [
+        {"group_zh": "Node.js v24 Date.parse & SQLite 3.49.1", "group_en": "Node.js v24 Date.parse & SQLite 3.49.1", "verdict": "2026-03-02T00:00:00Z", "tag": "SILENT ROLLOVER (+2 DAYS)"},
+        {"group_zh": "其余 13 个引擎（Python / .NET / Rust / Temporal 等）", "group_en": "All other 13 engines (Python / .NET / Rust / Temporal)", "verdict": "REJECT (Error)", "tag": "CONFORMANT"}
+      ],
+      "repro_cmd": "python -B babel.py inspect TS-012"
+    },
+    {
+      "case_id": "BZ-TS-003",
+      "vector_id": "TS-025",
+      "related_ids": ["TS-022", "TS-023", "TS-024", "TS-025", "TS-026"],
+      "severity": "S2_SILENT_INSTANT_SHIFT",
+      "minimal_input": "2016-12-31T23:59:60.500Z",
+      "clause_ref": "RFC 3339 §5.7 & §5.8 (leap second :60)",
+      "title_zh": "闰秒四分五裂：合法闰秒裂成 3 个差 1 秒的时刻，假闰秒反而被 3 家放行",
+      "title_en": "Four-Way Leap-Second Fracture: Valid Leap Second Splits by 1.0 Second While Fake Mid-Day :60 Is Accepted",
+      "plain_zh": "2016 年底真实发生过一次全球闰秒，RFC 3339 明确要求支持第 60 秒。但实测 15 个主流引擎时，11 个直接报错拒收；剩下 4 个接收的引擎却给出 3 个截然不同的时刻：Node Temporal 与 Rust jiff 把 60.5 秒压回 59.5 秒（导致它比 59.9 秒更早，时间倒流 1 秒），Rust time 丢掉 .500 强压成 59.999999999，而 Rust chrono 保留了 60.5 秒。换成 6 月 15 日中午 12:30:60 这种不可能存在的假闰秒（TS-026），Node Temporal、Rust chrono 与 Rust jiff 反而全部静默放行。",
+      "plain_en": "2016-12-31T23:59:60.500Z represents an actual IERS leap second explicitly permitted by RFC 3339 §5.7–5.8. Eleven engines reject it outright; the four accepting engines diverge by up to 1.0 full second (Temporal & jiff clamp :60.500 → :59.500, moving backward before :59.900; Rust time clamps to :59.999999999; Rust chrono retains leap-second nanos). Conversely, on the impossible mid-day fake leap second 2026-06-15T12:30:60Z (TS-026), Temporal, chrono, and jiff all accept it while Rust time rejects it.",
+      "splits": [
+        {"group_zh": "Rust chrono 0.4.46", "group_en": "Rust chrono 0.4.46", "verdict": "2016-12-31T23:59:60.500Z", "tag": "LEAP PRESERVED (+1.0s)"},
+        {"group_zh": "Rust time 0.3.55", "group_en": "Rust time 0.3.55", "verdict": "2016-12-31T23:59:59.999999999Z", "tag": "CLAMPED TO .999999999"},
+        {"group_zh": "Node Temporal & Rust jiff 1.1.1", "group_en": "Node Temporal & Rust jiff 1.1.1", "verdict": "2016-12-31T23:59:59.500Z", "tag": "SHIFTED BACK -1.0s"},
+        {"group_zh": "其余 11 个引擎", "group_en": "Other 11 engines", "verdict": "REJECT (Error)", "tag": "UNSUPPORTED"}
+      ],
+      "repro_cmd": "python -B babel.py inspect TS-025"
+    },
+    {
+      "case_id": "BZ-TS-004",
+      "vector_id": "TS-037",
+      "related_ids": ["TS-037", "TS-036"],
+      "severity": "S2_SILENT_INSTANT_SHIFT",
+      "minimal_input": "2026-12-28T12:00:00",
+      "clause_ref": "RFC 3339 §4.4 (Unqualified local time forbidden)",
+      "title_zh": "漏写时区立刻裂出 8 小时：SQLite 当 UTC，Node/.NET 当运行环境本地时区，Python 当无时区",
+      "title_en": "8-Hour Instant Split on Floating Time: SQLite Assumes UTC While Node & .NET Assume Host Local Time",
+      "plain_zh": "很多老系统或表单漏写了末尾的 Z 或 +08:00。把同一条 '2026-12-28T12:00:00' 喂给 UTC+08:00 环境下的 15 个引擎：SQLite 悄悄把它当成 UTC 中午 12 点，Node Date 和 3 个 .NET 解析器全把它当成本地中午 12 点（即 UTC 凌晨 4 点）——同台机器上直接差出整整 8 小时（28,800 秒）。Python 家族保留为“无时区时间”，而 Rust 与 Temporal 严格报错拦截。",
+      "plain_en": "RFC 3339 §4.4 warns that unqualified local times fail across 23/24 of the globe. On a UTC+08:00 host, feeding '2026-12-28T12:00:00' produces a clean 4-way split: SQLite anchors it to UTC (12:00Z), Node Date and all three .NET parsers anchor it to host local time (04:00Z — an 8-hour / 28,800-second silent shift), Python/Pydantic/dateutil/pandas keep it floating (no instant), and Rust + Temporal reject it.",
+      "splits": [
+        {"group_zh": "SQLite 3.49.1", "group_en": "SQLite 3.49.1", "verdict": "2026-12-28T12:00:00Z", "tag": "ASSUMED UTC"},
+        {"group_zh": "Node Date & .NET (3 APIs)", "group_en": "Node Date & .NET (3 APIs)", "verdict": "2026-12-28T04:00:00Z", "tag": "HOST LOCAL (-8 HOURS)"},
+        {"group_zh": "Python / Pydantic / dateutil / pandas", "group_en": "Python / Pydantic / dateutil / pandas", "verdict": "Naive / Floating (no UTC)", "tag": "FLOATING"},
+        {"group_zh": "Node Temporal & Rust (chrono, time, jiff)", "group_en": "Node Temporal & Rust (chrono, time, jiff)", "verdict": "REJECT (Error)", "tag": "RFC 3339 STRICT"}
+      ],
+      "repro_cmd": "python -B babel.py inspect TS-037"
+    },
+    {
+      "case_id": "BZ-TS-005",
+      "vector_id": "TS-032",
+      "related_ids": ["TS-032", "TS-009", "TS-031", "TS-041", "TS-042", "TS-050", "TS-071", "TS-072"],
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28T12:00:00+08:60",
+      "clause_ref": "RFC 3339 §4.2 & §5.6 (offset minute 00-59; strict syntax)",
+      "title_zh": "非法输入宽容度奇观：+08:60 变 +09:00、火箭表情 🚀 当分隔符、两位年份 26-12-28 变 2028-12-26",
+      "title_en": "Silent Lenient Parsing Zoo: +08:60 → +09:00, Rocket Emoji 🚀 Separator, and '26-12-28' Rewritten to 2028-12-26",
+      "plain_zh": "我们的实测独立复现了已公开的 Python 官方缺陷 CPython #126883：CPython 3.12.10、pandas 3.0.3 与 .NET 11 XmlConvert 全部把非法时区 '+08:60' 悄悄进位成 '+09:00' 放行。同系列实测还发现：Python 3.12 接受火箭表情 🚀 当日期时间分隔符（TS-042），Rust time 的 Rfc3339 接受字母 X 与下划线当分隔符（TS-041），.NET System.Text.Json 放行裸小数点 '.Z'（TS-009），Rust jiff 1.1.1 放行偏移 '+24:00'（TS-031），而 pandas 3.0.3 接受阿拉伯与中文全角数字（TS-071/072）并把 '26-12-28' 静默翻写成 2028 年 12 月 26 日（TS-050）。",
+      "plain_en": "Our differential suite independently reproduced the public CPython Issue #126883 on Python 3.12.10 — and found that pandas 3.0.3 and .NET 11 XmlConvert also silently roll illegal offset '+08:60' into '+09:00'. Across neighboring syntax probes: Python 3.12 accepts a rocket emoji 🚀 as separator (TS-042); Rust time::Rfc3339 accepts 'X' and '_' (TS-041); .NET System.Text.Json accepts bare trailing dot '.Z' (TS-009); Rust jiff 1.1.1 accepts '+24:00' (TS-031); and pandas 3.0.3 accepts Arabic/Fullwidth Unicode digits (TS-071/72) and silently parses '26-12-28' as 2028-12-26 (TS-050).",
+      "splits": [
+        {"group_zh": "Python 3.12 / pandas 3.0 / .NET XmlConvert", "group_en": "Python 3.12 / pandas 3.0 / .NET XmlConvert", "verdict": "OK (+08:60 → +09:00)", "tag": "SILENT OVERFLOW"},
+        {"group_zh": "其余 12 个引擎", "group_en": "Other 12 engines", "verdict": "REJECT (Error)", "tag": "CONFORMANT"}
+      ],
+      "repro_cmd": "python -B babel.py inspect TS-032"
+    }
+  ]
+}

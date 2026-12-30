@@ -1,0 +1,712 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-30T14:05:14Z",
+  "safety_gate": {
+    "policy": "Option-B Strict Conservative Gate",
+    "total_evaluated": 84,
+    "public_safe_count": 84,
+    "quarantined_count": 0,
+    "quarantined_vectors_leaked": 0
+  },
+  "total_probes": 84,
+  "public_safe_probes": 84,
+  "unique_divergence_clusters": 39,
+  "clusters": [
+    {
+      "signature": "S1_BOUNDARY_CROSSING|inst=5|python_fromisoformat:ok:2026-12-31:utc_z_normalized,pydantic_speedate:ok:2026-12-31:utc_z_normalized,dateutil_isoparse:ok:2026-12-31:utc_z_normalized,pandas_timestamp:ok:2026-12-31:utc_z_normalized,sqlite_datetime:ok:2026-12-31:normalized_to_utc,node_date:ok:2026-12-31:normalized_to_utc,node_temporal_instant:ok:2026-12-31:normalized_to_utc,node_temporal_zdt:err,dotnet_datetimeoffset:ok:2027-01-01:utc_z_normalized,dotnet_stj:ok:2026-12-31:utc_z_normalized,dotnet_xmlconvert:ok:2027-01-01:utc_z_normalized,rust_chrono:ok:2026-12-31:utc_z_normalized,rust_time:ok:2026-12-31:utc_z_normalized,rust_jiff_ts:ok:2026-12-31:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S1_BOUNDARY_CROSSING",
+      "minimal_input": "2026-12-31T23:59:59.99999995Z",
+      "minimal_length": 29,
+      "cluster_size": 4,
+      "example_id": "EXP-017",
+      "max_delta_human": "1.000000 ms (1,000,000 ns)",
+      "distinct_utc_ymds": [
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "ok_count": 13,
+      "err_count": 2,
+      "member_inputs": [
+        "2026-12-31T23:59:59.99999995Z",
+        "2026-12-31T23:59:59.99999996Z",
+        "2026-12-31T23:59:59.99999999Z",
+        "2026-12-31T23:59:59.999999999Z"
+      ]
+    },
+    {
+      "signature": "S1_BOUNDARY_CROSSING|inst=5|python_fromisoformat:ok:2026-12-31:utc_z_normalized,pydantic_speedate:ok:2026-12-31:utc_z_normalized,dateutil_isoparse:ok:2026-12-31:utc_z_normalized,pandas_timestamp:ok:2026-12-31:utc_z_normalized,sqlite_datetime:ok:2026-12-31:normalized_to_utc,node_date:ok:2026-12-31:normalized_to_utc,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:ok:2027-01-01:utc_z_normalized,dotnet_stj:ok:2026-12-31:utc_z_normalized,dotnet_xmlconvert:ok:2027-01-01:utc_z_normalized,rust_chrono:ok:2026-12-31:utc_z_normalized,rust_time:ok:2026-12-31:utc_z_normalized,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S1_BOUNDARY_CROSSING",
+      "minimal_input": "2026-12-31T23:59:59.9999999999Z",
+      "minimal_length": 31,
+      "cluster_size": 6,
+      "example_id": "EXP-010",
+      "max_delta_human": "1.000000 ms (1,000,000 ns)",
+      "distinct_utc_ymds": [
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "ok_count": 11,
+      "err_count": 4,
+      "member_inputs": [
+        "2026-12-31T23:59:59.9999999999Z",
+        "2026-12-31T23:59:59.99999999999Z",
+        "2026-12-31T23:59:59.999999999999Z",
+        "2026-12-31T23:59:59.9999999999999Z",
+        "2026-12-31T23:59:59.99999999999999Z",
+        "2026-12-31T23:59:59.999999999999999Z"
+      ]
+    },
+    {
+      "signature": "S2_SILENT_INSTANT_SHIFT|inst=3|python_fromisoformat:err,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:err,node_date:err,node_temporal_instant:ok:2016-12-31:normalized_to_utc,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:ok:2016-12-31:utc_z_normalized,rust_time:ok:2016-12-31:utc_z_normalized,rust_jiff_ts:ok:2016-12-31:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S2_SILENT_INSTANT_SHIFT",
+      "minimal_input": "2016-12-31T23:59:60Z",
+      "minimal_length": 20,
+      "cluster_size": 3,
+      "example_id": "EXP-066",
+      "max_delta_human": "1 s",
+      "distinct_utc_ymds": [
+        "2016-12-31"
+      ],
+      "ok_count": 4,
+      "err_count": 11,
+      "member_inputs": [
+        "2016-12-31T23:59:60Z",
+        "2016-12-31T23:59:60.0Z",
+        "2016-12-31T23:59:60.999Z"
+      ]
+    },
+    {
+      "signature": "S2_SILENT_INSTANT_SHIFT|inst=2|python_fromisoformat:ok:2026-12-31:utc_z_normalized,pydantic_speedate:ok:2026-12-31:utc_z_normalized,dateutil_isoparse:ok:2026-12-31:utc_z_normalized,pandas_timestamp:ok:2026-12-31:utc_z_normalized,sqlite_datetime:ok:2026-12-31:normalized_to_utc,node_date:ok:2026-12-31:normalized_to_utc,node_temporal_instant:ok:2026-12-31:normalized_to_utc,node_temporal_zdt:err,dotnet_datetimeoffset:ok:2026-12-31:utc_z_normalized,dotnet_stj:ok:2026-12-31:utc_z_normalized,dotnet_xmlconvert:ok:2026-12-31:utc_z_normalized,rust_chrono:ok:2026-12-31:utc_z_normalized,rust_time:ok:2026-12-31:utc_z_normalized,rust_jiff_ts:ok:2026-12-31:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S2_SILENT_INSTANT_SHIFT",
+      "minimal_input": "2026-12-31T23:59:59.9994Z",
+      "minimal_length": 25,
+      "cluster_size": 6,
+      "example_id": "EXP-022",
+      "max_delta_human": "400.000 µs (400,000 ns)",
+      "distinct_utc_ymds": [
+        "2026-12-31"
+      ],
+      "ok_count": 13,
+      "err_count": 2,
+      "member_inputs": [
+        "2026-12-31T23:59:59.9994Z",
+        "2026-12-31T23:59:59.9995Z",
+        "2026-12-31T23:59:59.9996Z",
+        "2026-12-31T23:59:59.9999Z",
+        "2026-12-31T23:59:59.99999Z",
+        "2026-12-31T23:59:59.999999Z"
+      ]
+    },
+    {
+      "signature": "S2_SILENT_INSTANT_SHIFT|inst=3|python_fromisoformat:ok:2026-12-31:utc_z_normalized,pydantic_speedate:ok:2026-12-31:utc_z_normalized,dateutil_isoparse:ok:2026-12-31:utc_z_normalized,pandas_timestamp:ok:2026-12-31:utc_z_normalized,sqlite_datetime:ok:2026-12-31:normalized_to_utc,node_date:ok:2026-12-31:normalized_to_utc,node_temporal_instant:ok:2026-12-31:normalized_to_utc,node_temporal_zdt:err,dotnet_datetimeoffset:ok:2026-12-31:utc_z_normalized,dotnet_stj:ok:2026-12-31:utc_z_normalized,dotnet_xmlconvert:ok:2026-12-31:utc_z_normalized,rust_chrono:ok:2026-12-31:utc_z_normalized,rust_time:ok:2026-12-31:utc_z_normalized,rust_jiff_ts:ok:2026-12-31:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S2_SILENT_INSTANT_SHIFT",
+      "minimal_input": "2026-12-31T23:59:59.9999994Z",
+      "minimal_length": 28,
+      "cluster_size": 4,
+      "example_id": "EXP-019",
+      "max_delta_human": "999.400 µs (999,400 ns)",
+      "distinct_utc_ymds": [
+        "2026-12-31"
+      ],
+      "ok_count": 13,
+      "err_count": 2,
+      "member_inputs": [
+        "2026-12-31T23:59:59.9999994Z",
+        "2026-12-31T23:59:59.9999995Z",
+        "2026-12-31T23:59:59.9999996Z",
+        "2026-12-31T23:59:59.9999999Z"
+      ]
+    },
+    {
+      "signature": "S2_SILENT_INSTANT_SHIFT|inst=4|python_fromisoformat:ok:2026-12-31:utc_z_normalized,pydantic_speedate:ok:2026-12-31:utc_z_normalized,dateutil_isoparse:ok:2026-12-31:utc_z_normalized,pandas_timestamp:ok:2026-12-31:utc_z_normalized,sqlite_datetime:ok:2026-12-31:normalized_to_utc,node_date:ok:2026-12-31:normalized_to_utc,node_temporal_instant:ok:2026-12-31:normalized_to_utc,node_temporal_zdt:err,dotnet_datetimeoffset:ok:2026-12-31:utc_z_normalized,dotnet_stj:ok:2026-12-31:utc_z_normalized,dotnet_xmlconvert:ok:2026-12-31:utc_z_normalized,rust_chrono:ok:2026-12-31:utc_z_normalized,rust_time:ok:2026-12-31:utc_z_normalized,rust_jiff_ts:ok:2026-12-31:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S2_SILENT_INSTANT_SHIFT",
+      "minimal_input": "2026-12-31T23:59:59.99999994Z",
+      "minimal_length": 29,
+      "cluster_size": 1,
+      "example_id": "EXP-016",
+      "max_delta_human": "999.940 µs (999,940 ns)",
+      "distinct_utc_ymds": [
+        "2026-12-31"
+      ],
+      "ok_count": 13,
+      "err_count": 2,
+      "member_inputs": [
+        "2026-12-31T23:59:59.99999994Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:ok:2026-12-28:utc_z_normalized,pydantic_speedate:ok:2026-12-28:utc_z_normalized,dateutil_isoparse:ok:2026-12-28:utc_z_normalized,pandas_timestamp:ok:2026-12-28:utc_z_normalized,sqlite_datetime:err,node_date:ok:2026-12-28:normalized_to_utc,node_temporal_instant:ok:2026-12-28:normalized_to_utc,node_temporal_zdt:err,dotnet_datetimeoffset:ok:2026-12-28:utc_z_normalized,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:ok:2026-12-28:utc_z_normalized,rust_time:ok:2026-12-28:utc_z_normalized,rust_jiff_ts:ok:2026-12-28:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28t12:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 1,
+      "example_id": "EXP-026",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-28"
+      ],
+      "ok_count": 10,
+      "err_count": 5,
+      "member_inputs": [
+        "2026-12-28t12:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:ok:2026-12-28:utc_z_normalized,pydantic_speedate:ok:2026-12-28:utc_z_normalized,dateutil_isoparse:ok:2026-12-28:utc_z_normalized,pandas_timestamp:ok:2026-12-28:utc_z_normalized,sqlite_datetime:ok:2026-12-28:normalized_to_utc,node_date:ok:2026-12-28:normalized_to_utc,node_temporal_instant:ok:2026-12-28:normalized_to_utc,node_temporal_zdt:err,dotnet_datetimeoffset:ok:2026-12-28:utc_z_normalized,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:ok:2026-12-28:utc_z_normalized,rust_time:ok:2026-12-28:utc_z_normalized,rust_jiff_ts:ok:2026-12-28:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28 12:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 1,
+      "example_id": "EXP-027",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-28"
+      ],
+      "ok_count": 11,
+      "err_count": 4,
+      "member_inputs": [
+        "2026-12-28 12:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:ok:2026-12-28:utc_z_normalized,pydantic_speedate:ok:2026-12-28:utc_z_normalized,dateutil_isoparse:ok:2026-12-28:utc_z_normalized,pandas_timestamp:err,sqlite_datetime:err,node_date:err,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:ok:2026-12-28:utc_z_normalized,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28_12:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 1,
+      "example_id": "EXP-028",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-28"
+      ],
+      "ok_count": 4,
+      "err_count": 11,
+      "member_inputs": [
+        "2026-12-28_12:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:ok:2026-12-28:utc_z_normalized,pydantic_speedate:err,dateutil_isoparse:ok:2026-12-28:utc_z_normalized,pandas_timestamp:ok:2026-12-28:utc_z_normalized,sqlite_datetime:err,node_date:err,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:ok:2026-12-28:utc_z_normalized,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28-12:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 1,
+      "example_id": "EXP-029",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-28"
+      ],
+      "ok_count": 4,
+      "err_count": 11,
+      "member_inputs": [
+        "2026-12-28-12:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:ok:2026-12-28:utc_z_normalized,pydantic_speedate:err,dateutil_isoparse:ok:2026-12-28:utc_z_normalized,pandas_timestamp:ok:2026-12-28:utc_z_normalized,sqlite_datetime:err,node_date:ok:2026-12-28:normalized_to_utc,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:ok:2026-12-28:utc_z_normalized,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28/12:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 1,
+      "example_id": "EXP-030",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-28"
+      ],
+      "ok_count": 5,
+      "err_count": 10,
+      "member_inputs": [
+        "2026-12-28/12:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:ok:2026-12-28:utc_z_normalized,pydantic_speedate:err,dateutil_isoparse:ok:2026-12-28:utc_z_normalized,pandas_timestamp:err,sqlite_datetime:err,node_date:err,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:ok:2026-12-28:utc_z_normalized,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28012:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 2,
+      "example_id": "EXP-032",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-28"
+      ],
+      "ok_count": 3,
+      "err_count": 12,
+      "member_inputs": [
+        "2026-12-28012:00:00Z",
+        "2026-12-28X12:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:ok:2026-12-28:utc_z_normalized,pydantic_speedate:err,dateutil_isoparse:ok:2026-12-28:utc_z_normalized,pandas_timestamp:ok:2026-12-28:utc_z_normalized,sqlite_datetime:ok:2026-12-28:normalized_to_utc,node_date:ok:2026-12-28:normalized_to_utc,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:ok:2026-12-28:utc_z_normalized,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:ok:2026-12-28:utc_z_normalized,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28\t12:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 2,
+      "example_id": "EXP-033",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-28"
+      ],
+      "ok_count": 7,
+      "err_count": 8,
+      "member_inputs": [
+        "2026-12-28\t12:00:00Z",
+        "2026-12-28\n12:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:ok:2026-12-28:utc_z_normalized,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:ok:2026-12-28:utc_z_normalized,sqlite_datetime:err,node_date:ok:2026-12-28:normalized_to_utc,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:ok:2026-12-28:utc_z_normalized,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28 12:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 1,
+      "example_id": "EXP-035",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-28"
+      ],
+      "ok_count": 4,
+      "err_count": 11,
+      "member_inputs": [
+        "2026-12-28 12:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:ok:2026-12-28:utc_z_normalized,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:err,node_date:err,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28中12:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 2,
+      "example_id": "EXP-036",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-28"
+      ],
+      "ok_count": 1,
+      "err_count": 14,
+      "member_inputs": [
+        "2026-12-28中12:00:00Z",
+        "2026-12-28🚀12:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:err,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:ok:2026-03-01:normalized_to_utc,node_date:ok:2026-03-01:normalized_to_utc,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-02-29T00:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 1,
+      "example_id": "EXP-054",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-03-01"
+      ],
+      "ok_count": 2,
+      "err_count": 13,
+      "member_inputs": [
+        "2026-02-29T00:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:err,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:ok:2026-03-02:normalized_to_utc,node_date:ok:2026-03-02:normalized_to_utc,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-02-30T00:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 1,
+      "example_id": "EXP-055",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-03-02"
+      ],
+      "ok_count": 2,
+      "err_count": 13,
+      "member_inputs": [
+        "2026-02-30T00:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:err,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:ok:2026-03-03:normalized_to_utc,node_date:ok:2026-03-03:normalized_to_utc,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-02-31T00:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 1,
+      "example_id": "EXP-056",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-03-03"
+      ],
+      "ok_count": 2,
+      "err_count": 13,
+      "member_inputs": [
+        "2026-02-31T00:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:err,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:ok:2026-05-01:normalized_to_utc,node_date:ok:2026-05-01:normalized_to_utc,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-04-31T00:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 1,
+      "example_id": "EXP-057",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-05-01"
+      ],
+      "ok_count": 2,
+      "err_count": 13,
+      "member_inputs": [
+        "2026-04-31T00:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:err,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:ok:2026-07-01:normalized_to_utc,node_date:ok:2026-07-01:normalized_to_utc,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-06-31T00:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 1,
+      "example_id": "EXP-058",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-07-01"
+      ],
+      "ok_count": 2,
+      "err_count": 13,
+      "member_inputs": [
+        "2026-06-31T00:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:err,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:ok:2026-10-01:normalized_to_utc,node_date:ok:2026-10-01:normalized_to_utc,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-09-31T00:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 1,
+      "example_id": "EXP-059",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-10-01"
+      ],
+      "ok_count": 2,
+      "err_count": 13,
+      "member_inputs": [
+        "2026-09-31T00:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:err,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:ok:2026-12-01:normalized_to_utc,node_date:ok:2026-12-01:normalized_to_utc,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-11-31T00:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 1,
+      "example_id": "EXP-060",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-01"
+      ],
+      "ok_count": 2,
+      "err_count": 13,
+      "member_inputs": [
+        "2026-11-31T00:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:err,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:ok:1900-03-01:normalized_to_utc,node_date:ok:1900-03-01:normalized_to_utc,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "1900-02-29T00:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 1,
+      "example_id": "EXP-061",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "1900-03-01"
+      ],
+      "ok_count": 2,
+      "err_count": 13,
+      "member_inputs": [
+        "1900-02-29T00:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:err,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:ok:2100-03-01:normalized_to_utc,node_date:ok:2100-03-01:normalized_to_utc,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2100-02-29T00:00:00Z",
+      "minimal_length": 20,
+      "cluster_size": 1,
+      "example_id": "EXP-062",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2100-03-01"
+      ],
+      "ok_count": 2,
+      "err_count": 13,
+      "member_inputs": [
+        "2100-02-29T00:00:00Z"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:ok:2026-12-28:explicit,pydantic_speedate:err,dateutil_isoparse:ok:2026-12-28:explicit,pandas_timestamp:ok:2026-12-28:explicit,sqlite_datetime:err,node_date:err,node_temporal_instant:ok:2026-12-28:normalized_to_utc,node_temporal_zdt:err,dotnet_datetimeoffset:ok:2026-12-28:explicit,dotnet_stj:ok:2026-12-28:explicit,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:ok:2026-12-28:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28T12:00:00+08",
+      "minimal_length": 22,
+      "cluster_size": 1,
+      "example_id": "EXP-052",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-28"
+      ],
+      "ok_count": 7,
+      "err_count": 8,
+      "member_inputs": [
+        "2026-12-28T12:00:00+08"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:ok:2026-12-28:explicit,pydantic_speedate:ok:2026-12-28:explicit,dateutil_isoparse:ok:2026-12-28:explicit,pandas_timestamp:ok:2026-12-28:explicit,sqlite_datetime:err,node_date:ok:2026-12-28:normalized_to_utc,node_temporal_instant:ok:2026-12-28:normalized_to_utc,node_temporal_zdt:err,dotnet_datetimeoffset:ok:2026-12-28:explicit,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:ok:2026-12-28:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28T12:00:00+0800",
+      "minimal_length": 24,
+      "cluster_size": 1,
+      "example_id": "EXP-051",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-28"
+      ],
+      "ok_count": 8,
+      "err_count": 7,
+      "member_inputs": [
+        "2026-12-28T12:00:00+0800"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:ok:2026-12-27:explicit,pydantic_speedate:ok:2026-12-27:explicit,dateutil_isoparse:ok:2026-12-27:explicit,pandas_timestamp:ok:2026-12-27:explicit,sqlite_datetime:ok:2026-12-27:normalized_to_utc,node_date:ok:2026-12-27:normalized_to_utc,node_temporal_instant:ok:2026-12-27:normalized_to_utc,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:ok:2026-12-27:explicit,rust_time:ok:2026-12-27:explicit,rust_jiff_ts:ok:2026-12-27:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28T12:00:00+14:01",
+      "minimal_length": 25,
+      "cluster_size": 1,
+      "example_id": "EXP-040",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-27"
+      ],
+      "ok_count": 10,
+      "err_count": 5,
+      "member_inputs": [
+        "2026-12-28T12:00:00+14:01"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:ok:2026-12-27:explicit,pydantic_speedate:ok:2026-12-27:explicit,dateutil_isoparse:ok:2026-12-27:explicit,pandas_timestamp:ok:2026-12-27:explicit,sqlite_datetime:err,node_date:ok:2026-12-27:normalized_to_utc,node_temporal_instant:ok:2026-12-27:normalized_to_utc,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:ok:2026-12-27:explicit,rust_time:ok:2026-12-27:explicit,rust_jiff_ts:ok:2026-12-27:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28T12:00:00+15:00",
+      "minimal_length": 25,
+      "cluster_size": 2,
+      "example_id": "EXP-041",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-27"
+      ],
+      "ok_count": 9,
+      "err_count": 6,
+      "member_inputs": [
+        "2026-12-28T12:00:00+15:00",
+        "2026-12-28T12:00:00+23:59"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:err,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:err,node_date:err,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:ok:2026-12-27:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28T12:00:00+24:00",
+      "minimal_length": 25,
+      "cluster_size": 1,
+      "example_id": "EXP-043",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-27"
+      ],
+      "ok_count": 1,
+      "err_count": 14,
+      "member_inputs": [
+        "2026-12-28T12:00:00+24:00"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:ok:2026-12-29:explicit,pydantic_speedate:ok:2026-12-29:explicit,dateutil_isoparse:ok:2026-12-29:explicit,pandas_timestamp:ok:2026-12-29:explicit,sqlite_datetime:ok:2026-12-29:normalized_to_utc,node_date:ok:2026-12-29:normalized_to_utc,node_temporal_instant:ok:2026-12-29:normalized_to_utc,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:ok:2026-12-29:explicit,rust_time:ok:2026-12-29:explicit,rust_jiff_ts:ok:2026-12-29:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28T12:00:00-14:01",
+      "minimal_length": 25,
+      "cluster_size": 1,
+      "example_id": "EXP-045",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-29"
+      ],
+      "ok_count": 10,
+      "err_count": 5,
+      "member_inputs": [
+        "2026-12-28T12:00:00-14:01"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:ok:2026-12-29:explicit,pydantic_speedate:ok:2026-12-29:explicit,dateutil_isoparse:ok:2026-12-29:explicit,pandas_timestamp:ok:2026-12-29:explicit,sqlite_datetime:err,node_date:ok:2026-12-29:normalized_to_utc,node_temporal_instant:ok:2026-12-29:normalized_to_utc,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:ok:2026-12-29:explicit,rust_time:ok:2026-12-29:explicit,rust_jiff_ts:ok:2026-12-29:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28T12:00:00-23:59",
+      "minimal_length": 25,
+      "cluster_size": 1,
+      "example_id": "EXP-046",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-29"
+      ],
+      "ok_count": 9,
+      "err_count": 6,
+      "member_inputs": [
+        "2026-12-28T12:00:00-23:59"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:err,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:err,node_date:err,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:ok:2026-12-29:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28T12:00:00-24:00",
+      "minimal_length": 25,
+      "cluster_size": 1,
+      "example_id": "EXP-047",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-29"
+      ],
+      "ok_count": 1,
+      "err_count": 14,
+      "member_inputs": [
+        "2026-12-28T12:00:00-24:00"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:ok:2026-12-28:explicit,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:ok:2026-12-28:explicit,sqlite_datetime:err,node_date:err,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:ok:2026-12-28:explicit,rust_chrono:err,rust_time:err,rust_jiff_ts:err,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28T12:00:00+00:60",
+      "minimal_length": 25,
+      "cluster_size": 1,
+      "example_id": "EXP-050",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-28"
+      ],
+      "ok_count": 3,
+      "err_count": 12,
+      "member_inputs": [
+        "2026-12-28T12:00:00+00:60"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:err,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:err,node_date:err,node_temporal_instant:ok:2026-07-08:normalized_to_utc,node_temporal_zdt:ok:2026-07-08:explicit,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:ok:2026-07-08:normalized_to_utc,rust_jiff_zoned:ok:2026-07-08:explicit",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-07-08T00:14:07Z[UTC]",
+      "minimal_length": 25,
+      "cluster_size": 4,
+      "example_id": "EXP-070",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-07-08"
+      ],
+      "ok_count": 4,
+      "err_count": 11,
+      "member_inputs": [
+        "2026-07-08T00:14:07Z[UTC]",
+        "2026-07-08T00:14:07Z[+08:00]",
+        "2026-07-08T00:14:07Z[Etc/UTC]",
+        "2026-07-08T00:14:07Z[Asia/Shanghai]"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:ok:2026-12-28:explicit,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:err,node_date:err,node_temporal_instant:ok:2026-12-28:normalized_to_utc,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:ok:2026-12-28:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-12-28T12:00:00+00:00:01",
+      "minimal_length": 28,
+      "cluster_size": 2,
+      "example_id": "EXP-048",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-12-28"
+      ],
+      "ok_count": 3,
+      "err_count": 12,
+      "member_inputs": [
+        "2026-12-28T12:00:00+00:00:01",
+        "2026-12-28T12:00:00-00:00:01"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:err,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:err,node_date:err,node_temporal_instant:ok:2026-07-07:normalized_to_utc,node_temporal_zdt:ok:2026-07-07:explicit,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:ok:2026-07-07:normalized_to_utc,rust_jiff_zoned:ok:2026-07-07:explicit",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-07-08T00:14:07+08:00[+08:00]",
+      "minimal_length": 33,
+      "cluster_size": 2,
+      "example_id": "EXP-083",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-07-07"
+      ],
+      "ok_count": 4,
+      "err_count": 11,
+      "member_inputs": [
+        "2026-07-08T00:14:07+08:00[+08:00]",
+        "2026-07-08T00:14:07+08:00[Asia/Shanghai]"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:err,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:err,node_date:err,node_temporal_instant:ok:2026-07-07:normalized_to_utc,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:ok:2026-07-07:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-07-08T00:14:07+08:00[+09:00]",
+      "minimal_length": 33,
+      "cluster_size": 2,
+      "example_id": "EXP-084",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-07-07"
+      ],
+      "ok_count": 2,
+      "err_count": 13,
+      "member_inputs": [
+        "2026-07-08T00:14:07+08:00[+09:00]",
+        "2026-07-08T00:14:07+09:00[Asia/Shanghai]"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:err,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:err,node_date:err,node_temporal_instant:ok:2026-07-08:normalized_to_utc,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:ok:2026-07-08:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-07-08T00:14:07Z[u-ca=iso8601]",
+      "minimal_length": 34,
+      "cluster_size": 3,
+      "example_id": "EXP-077",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-07-08"
+      ],
+      "ok_count": 2,
+      "err_count": 13,
+      "member_inputs": [
+        "2026-07-08T00:14:07Z[u-ca=iso8601]",
+        "2026-07-08T00:14:07+00:00[Asia/Shanghai]",
+        "2026-07-08T00:14:07-00:00[Asia/Shanghai]"
+      ]
+    },
+    {
+      "signature": "S4_ACCEPT_REJECT_SPLIT|inst=1|python_fromisoformat:err,pydantic_speedate:err,dateutil_isoparse:err,pandas_timestamp:err,sqlite_datetime:err,node_date:err,node_temporal_instant:err,node_temporal_zdt:err,dotnet_datetimeoffset:err,dotnet_stj:err,dotnet_xmlconvert:err,rust_chrono:err,rust_time:err,rust_jiff_ts:ok:2026-07-08:normalized_to_utc,rust_jiff_zoned:err",
+      "severity": "S4_ACCEPT_REJECT_SPLIT",
+      "minimal_input": "2026-07-08T00:14:07Z[unknown-key=val]",
+      "minimal_length": 37,
+      "cluster_size": 2,
+      "example_id": "EXP-080",
+      "max_delta_human": "0 ns",
+      "distinct_utc_ymds": [
+        "2026-07-08"
+      ],
+      "ok_count": 1,
+      "err_count": 14,
+      "member_inputs": [
+        "2026-07-08T00:14:07Z[unknown-key=val]",
+        "2026-07-08T00:14:07Z[u-ca=gregory][u-ca=chinese]"
+      ]
+    }
+  ]
+}

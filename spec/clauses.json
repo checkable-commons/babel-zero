@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "protocol": "internet-timestamps",
+  "specifications": [
+    {
+      "id": "RFC3339",
+      "title": "Date and Time on the Internet: Timestamps",
+      "publisher": "IETF",
+      "published": "2002-07",
+      "url": "https://www.rfc-editor.org/rfc/rfc3339"
+    },
+    {
+      "id": "RFC9557",
+      "title": "Date and Time on the Internet: Timestamps with Additional Information (IXDTF)",
+      "publisher": "IETF (updates RFC 3339)",
+      "published": "2024-04",
+      "url": "https://www.rfc-editor.org/rfc/rfc9557"
+    },
+    {
+      "id": "ISO8601",
+      "title": "ISO 8601-1:2019 Date and time — Representations for information interchange",
+      "publisher": "ISO",
+      "published": "2019-02",
+      "url": "https://www.iso.org/standard/70907.html"
+    },
+    {
+      "id": "ECMA262",
+      "title": "ECMAScript Language Specification — Date Time String Format",
+      "publisher": "Ecma International (TC39)",
+      "published": "2025",
+      "url": "https://tc39.es/ecma262/#sec-date-time-string-format"
+    }
+  ],
+  "clauses": [
+    {
+      "clause_id": "RFC3339-3",
+      "spec": "RFC3339",
+      "section": "§3 & §5.6",
+      "title": "Four-digit years required (no 2-digit, 5-digit, or negative years)",
+      "title_zh": "必须使用四位年份（禁止两位、五位或负年份）",
+      "normative_quote": "Internet Protocols MUST generate four digit years in dates. date-fullyear = 4DIGIT"
+    },
+    {
+      "clause_id": "RFC3339-4.2",
+      "spec": "RFC3339",
+      "section": "§4.2 & §5.6",
+      "title": "Numeric offsets HH:MM in range -23:59 to +23:59 (integral minutes only)",
+      "title_zh": "时区偏移量必须是 ±HH:MM，范围允许到 ±23:59，不能带秒",
+      "normative_quote": "time-numoffset = (\"+\" / \"-\") time-hour \":\" time-minute ; time-hour = 00-23, time-minute = 00-59. Numeric offsets represent only time zones that differ from UTC by an integral number of minutes."
+    },
+    {
+      "clause_id": "RFC3339-4.3-RFC9557-2.2",
+      "spec": "RFC9557",
+      "section": "RFC 3339 §4.3 updated by RFC 9557 §2.2",
+      "title": "Unknown local offset convention: -00:00 and Z vs +00:00",
+      "title_zh": "未知本地偏移约定：-00:00 与 Z（2024 年新标准更新）区别于 +00:00",
+      "normative_quote": "If the time in UTC is known, but the offset to local time is unknown, this can be represented with an offset of \"Z\" (originally \"-00:00\"). This differs semantically from an offset of +00:00, which implies that UTC is the preferred reference point."
+    },
+    {
+      "clause_id": "RFC3339-4.4",
+      "spec": "RFC3339",
+      "section": "§4.4 & §5.6",
+      "title": "Unqualified local time (no offset) is NOT a valid RFC 3339 timestamp",
+      "title_zh": "不带时区的本地时间不是合法的 RFC 3339 时间戳",
+      "normative_quote": "full-time = partial-time time-offset ; interpretation of an unqualified local time zone will fail in approximately 23/24 of the globe."
+    },
+    {
+      "clause_id": "RFC3339-5.6-SEP",
+      "spec": "RFC3339",
+      "section": "§5.6 NOTE",
+      "title": "Date/time separator: T/t required, optional space; arbitrary characters forbidden",
+      "title_zh": "日期与时间分隔符：允许 T/t，应用可选空格；禁止任意其他字符",
+      "normative_quote": "date-time = full-date \"T\" full-time. NOTE: \"T\" and \"Z\" may alternatively be lower case \"t\" or \"z\". Applications may choose a space character."
+    },
+    {
+      "clause_id": "RFC3339-5.6-SECFRAC",
+      "spec": "RFC3339",
+      "section": "§5.6",
+      "title": "Fractional seconds: dot + 1 or more digits (unbounded length; no comma, no bare dot)",
+      "title_zh": "小数秒：必须用点号加至少 1 位数字，位数不设上限（禁止逗号与孤立小数点）",
+      "normative_quote": "time-secfrac = \".\" 1*DIGIT"
+    },
+    {
+      "clause_id": "RFC3339-5.7-CALENDAR",
+      "spec": "RFC3339",
+      "section": "§5.7",
+      "title": "Strict Gregorian calendar day bounds and leap-year rules (4 / 100 / 400)",
+      "title_zh": "严格公历日期上限与闰年规则（禁止 2 月 30 日、1900 年 2 月 29 日等）",
+      "normative_quote": "The grammar element date-mday represents the day number within the current month... February, normal: 28; February, leap year: 29; April: 30."
+    },
+    {
+      "clause_id": "RFC3339-5.7-HOUR24",
+      "spec": "RFC3339",
+      "section": "§5.7",
+      "title": "Hour 24:00:00 is explicitly forbidden in RFC 3339 (permitted in older ISO 8601)",
+      "title_zh": "RFC 3339 明确禁止 24:00:00（旧版 ISO 8601 曾允许）",
+      "normative_quote": "Although ISO 8601 permits the hour to be \"24\", this profile of ISO 8601 only allows values between \"00\" and \"23\" for the hour in order to reduce confusion."
+    },
+    {
+      "clause_id": "RFC3339-5.7-LEAPSEC",
+      "spec": "RFC3339",
+      "section": "§5.7 & §5.8",
+      "title": "Leap second 60 permitted at UTC leap-second instants (including non-UTC offsets)",
+      "title_zh": "闰秒 60：规范明确允许（含按时区平移后的非 UTC 闰秒）",
+      "normative_quote": "The grammar element time-second may have the value \"60\" at the end of months in which a leap second occurs... in time zones other than \"Z\", the leap second point is shifted by the zone offset."
+    },
+    {
+      "clause_id": "RFC9557-3.2-EXPKEY",
+      "spec": "RFC9557",
+      "section": "§3.2",
+      "title": "Underscore-prefixed experimental suffix keys MUST be rejected by default",
+      "title_zh": "下划线开头的实验性扩展键默认必须被拒绝",
+      "normative_quote": "Key names that start with an underscore are intended for experiments in controlled environments... such keys MUST NOT be used for interchange and MUST be rejected by implementations not specifically configured to take part in such an experiment."
+    },
+    {
+      "clause_id": "RFC9557-3.3-CRITICAL",
+      "spec": "RFC9557",
+      "section": "§3.3",
+      "title": "Elective vs critical (!) suffix tags and duplicate-key resolution",
+      "title_zh": "可选扩展 vs 强制扩展（! 标记）以及重复键的先后选择规则",
+      "normative_quote": "Without further indication, suffix tags are elective... A critical suffix tag is indicated by \"!\"... An application that encounters duplicate use of a suffix key in elective suffixes MUST choose the first suffix that has that key; if either duplicate is critical, it MUST treat the string as erroneous."
+    },
+    {
+      "clause_id": "RFC9557-3.4-CONFLICT",
+      "spec": "RFC9557",
+      "section": "§3.4",
+      "title": "Inconsistent numeric offset vs IANA/offset time zone annotation (elective vs critical)",
+      "title_zh": "数字偏移量与方括号时区冲突时的处理（如伦敦夏令时写 +00:00 vs Z）",
+      "normative_quote": "In case of an inconsistency between time-offset and time zone suffix, if the critical flag is used on the time zone suffix, an application MUST act on the inconsistency. If not used, it MAY act. Z and -00:00 do NOT create an inconsistency."
+    },
+    {
+      "clause_id": "RFC9557-4.1-ABNF",
+      "spec": "RFC9557",
+      "section": "§4.1",
+      "title": "IXDTF ABNF constraints: lowercase keys, no '.' or '..' timezone segments, single timezone tag",
+      "title_zh": "RFC 9557 语法约束：键名必须小写、禁止 '.'/'..' 时区段、最多一个时区标签",
+      "normative_quote": "time-zone-part excludes \".\" and \"..\"; key-initial = lcalpha / \"_\"; suffix = [time-zone] *suffix-tag"
+    },
+    {
+      "clause_id": "ISO8601-EXTENDED",
+      "spec": "ISO8601",
+      "section": "ISO 8601-1:2019",
+      "title": "ISO 8601 constructs outside RFC 3339 (basic format, comma decimal, week/ordinal dates, omitted seconds)",
+      "title_zh": "ISO 8601 有但 RFC 3339 没有的写法（紧凑格式、逗号小数、周/年日历、省略秒）",
+      "normative_quote": "ISO 8601 allows basic format without hyphens/colons, comma fractional separator, omitted seconds, and week/ordinal dates; RFC 3339 forbids all of these."
+    },
+    {
+      "clause_id": "SYNTAX-HYGIENE",
+      "spec": "RFC3339",
+      "section": "§5.6 / ABNF ASCII DIGIT",
+      "title": "Strict ASCII digits, no surrounding whitespace, no trailing garbage",
+      "title_zh": "仅限 ASCII 数字、禁止前后空白符、禁止尾部多余字符",
+      "normative_quote": "ABNF DIGIT is strictly %x30-39 (ASCII 0-9). No leading/trailing whitespace or trailing tokens are permitted by date-time."
+    }
+  ]
+}
